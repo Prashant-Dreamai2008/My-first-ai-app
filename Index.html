@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusPro - Study App</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0f172a; color: white; text-align: center; padding: 30px; }
+    .card { background: #1e293b; padding: 25px; border-radius: 15px; max-width: 400px; margin: auto; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+    h1 { color: #38bdf8; font-size: 24px; }
+    .timer { font-size: 48px; font-weight: bold; margin: 20px 0; color: #4ade80; }
+    button { background: #38bdf8; color: #0f172a; border: none; padding: 12px 24px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; margin: 5px; }
+    input { padding: 10px; width: 80%; border-radius: 8px; border: none; margin-bottom: 15px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🚀 FocusPro Study Timer</h1>
+    <input type="text" id="goal" placeholder="आज का लक्ष्य लिखें (जैसे: Physics Chapter 1)">
+    <div class="timer" id="display">25:00</div>
+    <button onclick="startTimer()">शुरू करें (Start)</button>
+    <button onclick="resetTimer()" style="background:#f87171;">रीसेट (Reset)</button>
+    <p id="status" style="margin-top:15px; color:#94a3b8;">तैयार हैं? लक्ष्य लिखें और शुरू करें!</p>
+  </div>
+  <script>
+    let time = 25 * 60, timerInterval = null;
+    function startTimer() {
+      if (timerInterval) return;
+      document.getElementById('status').innerText = "पढ़ाई जारी है... पूरा ध्यान लगाएं! 🔥";
+      timerInterval = setInterval(() => {
+        if (time <= 0) { clearInterval(timerInterval); alert("शाबाश! 25 मिनट का सत्र पूरा हुआ!"); return; }
+        time--;
+        let m = Math.floor(time / 60), s = time % 60;
+        document.getElementById('display').innerText = `${m}:${s < 10 ? '0' : ''}${s}`;
+      }, 1000);
+    }
+    function resetTimer() {
+      clearInterval(timerInterval); timerInterval = null; time = 25 * 60;
+      document.getElementById('display').innerText = "25:00";
+      document.getElementById('status').innerText = "टाइमर रीसेट हो गया है।";
+    }
+  </script>
+</body>
+</html>
